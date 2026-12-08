@@ -30,7 +30,7 @@ def register(request):
         
         if form.is_valid():
             form.save()
-            return redirect('register')
+            return redirect('login')
     else:
         form = RegistrationForm()
     context = {
@@ -51,7 +51,7 @@ def login(request):
             if user is not None:
                 auth.login(request,user)
             
-            return redirect('dashboard')
+            return redirect('home')
             
     
     form = AuthenticationForm()

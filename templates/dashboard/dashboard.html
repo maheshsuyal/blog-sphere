@@ -2,6 +2,9 @@
 
 {% block content %}
 
+{% if perm.auth.add_blog%}
+    
+
 <div class="row">
     <!-- Left sidebar -->
     <!-- load the sidebar here -->
@@ -31,5 +34,10 @@
         </div>
     </div>
 </div>
+{% else %}
+<h5>You have to login as a editor access the dashboard</h5>
+
+{% endif %}
+    
 
 {% endblock %}
