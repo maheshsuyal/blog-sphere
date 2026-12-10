@@ -17,6 +17,7 @@
     <div class="col-md-9">
         <h2>All Users</h2>
         <a href="{% url 'add_users' %}" class="btn btn-dark text-light float-right mb-2">Add New</a>
+        <div class="table-responsive">
         <table class="table table-hover">
             <thead>
               <tr>
@@ -50,6 +51,7 @@
               
             </tbody>
           </table>
+        </div>
     </div>
     {% else %}
     <h5>You do not have permission to view this page!</h5>

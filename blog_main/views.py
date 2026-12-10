@@ -3,7 +3,7 @@ from blogs.models import Category,Blog
 from features.models import About
 from .forms import RegistrationForm
 from django.contrib.auth.forms import AuthenticationForm
-from django.contrib import auth
+from django.contrib import auth,messages
 def home(request):
     
     featured_post = Blog.objects.filter(is_featured=True,status = 'Published').order_by('-updated_at')
@@ -30,6 +30,7 @@ def register(request):
         
         if form.is_valid():
             form.save()
+            messages.success(request, 'Registration successful! Please login to continue.')
             return redirect('login')
     else:
         form = RegistrationForm()
